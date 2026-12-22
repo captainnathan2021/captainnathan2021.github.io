@@ -2,7 +2,7 @@
 
 Electrical Engineering student at Arizona State University (expected Dec 2028), interested in avionics, embedded systems and power electronics.
 
-**Live portfolio:** https://captainnathan2021.github.io · [LinkedIn](https://www.linkedin.com/in/nathan-prakash) · nmadduk1@asu.edu
+**Live portfolio:** https://captainnathan2021.github.io · [LinkedIn](https://www.linkedin.com/in/nathan-prakash-951035269/) · nmadduk1@asu.edu
 
 | Project | What it is | Highlights |
 |---|---|---|
