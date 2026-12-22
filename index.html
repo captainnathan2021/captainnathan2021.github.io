@@ -20,14 +20,29 @@
   body { margin:0; background:var(--bg); color:var(--text); font:16px/1.6 -apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; }
   a { color:var(--accent); }
   .wrap { max-width:1040px; margin:0 auto; padding:0 20px; }
-  header { padding:64px 0 32px; border-bottom:1px solid var(--line); }
-  header h1 { margin:0; font-size:2.2rem; letter-spacing:-.01em; }
-  header p.role { margin:6px 0 16px; color:var(--muted); font-size:1.1rem; }
-  .links a { display:inline-block; margin:0 14px 8px 0; text-decoration:none; border:1px solid var(--line); padding:6px 12px; border-radius:6px; color:var(--text); }
+  header { padding:56px 0 40px; border-bottom:1px solid var(--line); }
+  .hero { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.15fr); gap:36px; align-items:center; }
+  header h1 { margin:0; font-size:2.6rem; line-height:1.08; letter-spacing:-.01em; }
+  header p.role { margin:12px 0 14px; color:var(--muted); font-size:1.08rem; }
+  .seeking { display:inline-block; margin:0 0 18px; padding:6px 12px; border-radius:6px; background:rgba(242,169,59,.12); border:1px solid rgba(242,169,59,.45); color:var(--accent); font-weight:600; font-size:.95rem; }
+  .links a { display:inline-block; margin:0 10px 8px 0; text-decoration:none; border:1px solid var(--line); padding:7px 13px; border-radius:6px; color:var(--text); }
   .links a:hover { border-color:var(--accent); }
-  nav { padding:14px 0; border-bottom:1px solid var(--line); font-size:.95rem; }
-  nav a { color:var(--muted); text-decoration:none; margin-right:18px; }
-  nav a:hover { color:var(--text); }
+  .hero-img { margin:0; border-radius:10px; overflow:hidden; border:1px solid var(--line); background:#6b6e72; }
+  .hero-img img { display:block; width:100%; aspect-ratio:16/10; object-fit:cover; }
+  .toolkit { margin-top:28px; font-size:.9rem; color:var(--muted); }
+  .toolkit b { color:var(--text); font-weight:600; margin-right:4px; }
+  .toolkit span { display:inline-block; margin:0 14px 6px 0; }
+  @media (max-width:760px) { .hero { grid-template-columns:1fr; } header h1 { font-size:2.1rem; } }
+  .overview { padding:40px 0 8px; }
+  .overview h2 { font-size:1.3rem; margin:0 0 16px; }
+  .cards { display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:14px; }
+  .card { display:block; text-decoration:none; color:var(--text); background:var(--panel); border:1px solid var(--line); border-radius:8px; overflow:hidden; transition:border-color .15s, transform .15s; }
+  .card:hover { border-color:var(--accent); transform:translateY(-2px); }
+  .card img, .card svg { display:block; width:100%; aspect-ratio:16/10; object-fit:cover; background:#fff; }
+  .card div { padding:10px 12px 12px; }
+  .card strong { display:block; font-size:.98rem; }
+  .card small { display:block; color:var(--muted); font-size:.82rem; margin-top:2px; line-height:1.4; }
+  @media (prefers-reduced-motion:reduce) { .card { transition:none; } .card:hover { transform:none; } }
   section.project { padding:48px 0; border-bottom:1px solid var(--line); }
   .tag { display:inline-block; font-size:.78rem; color:var(--accent); text-transform:uppercase; letter-spacing:.08em; }
   h2 { margin:4px 0 4px; font-size:1.6rem; }
@@ -48,24 +63,40 @@
 <body>
 <header>
   <div class="wrap">
-    <h1>Nathan Prakash Maddukuri</h1>
-    <p class="role">Electrical Engineering, Arizona State University (Ira A. Fulton Schools of Engineering), expected Dec 2028. Interested in avionics, embedded systems, and power electronics.</p>
-    <div class="links">
-      <a href="mailto:nmadduk1@asu.edu">nmadduk1@asu.edu</a>
-      <a href="https://www.linkedin.com/in/nathan-prakash-951035269/">LinkedIn</a>
-      <a href="assets/Technical_resume%202.pdf">Resume (PDF)</a>
+    <div class="hero">
+      <div>
+        <h1>Nathan Prakash Maddukuri</h1>
+        <p class="role">Electrical Engineering at Arizona State University (Ira A. Fulton Schools), graduating Dec 2028. I build avionics, embedded and power hardware.</p>
+        <div class="seeking">Seeking Summer 2027 EE internships · available May – Aug 2027</div>
+        <div class="links">
+          <a href="mailto:nmadduk1@asu.edu">nmadduk1@asu.edu</a>
+          <a href="https://www.linkedin.com/in/nathan-prakash-951035269/">LinkedIn</a>
+          <a href="assets/Technical_resume%202.pdf">Resume (PDF)</a>
+        </div>
+      </div>
+      <figure class="hero-img"><img src="assets/img/pc12-cad.jpg" alt="Fusion 360 model of Nathan's scratch-built RC Pilatus PC-12 airframe"></figure>
+    </div>
+    <div class="toolkit">
+      <span><b>Hardware</b>Altium, soldering, multimeter debugging</span>
+      <span><b>Embedded</b>ESP32, Arduino, UART · SPI · I²C</span>
+      <span><b>Digital</b>Verilog, Vivado, GTKWave</span>
+      <span><b>Software</b>Python, C/C++, MATLAB</span>
+      <span><b>CAD</b>Fusion 360, SolidWorks, laser cutting, 3D printing</span>
     </div>
   </div>
 </header>
 
-<nav><div class="wrap">
-  <a href="#cerberus">Cerberus</a>
-  <a href="#pc12">RC Pilatus PC-12</a>
-  <a href="#vertex">Vertex Explorer Rover</a>
-  <a href="#cpu">4-Bit Microprocessor</a>
-  <a href="#fsm">FSM Speed Controller</a>
-  <a href="#foc">FOC Motor Driver</a>
-</div></nav>
+<section class="overview wrap">
+  <h2>Projects</h2>
+  <div class="cards">
+    <a class="card" href="#cerberus"><img src="assets/img/cerberus-top.jpg" alt="" loading="lazy"><div><strong>Cerberus</strong><small>Redundant avionics power system · Honeywell hackathon</small></div></a>
+    <a class="card" href="#pc12"><img src="assets/img/pc12-cad.jpg" alt="" loading="lazy"><div><strong>RC Pilatus PC-12</strong><small>Scratch-built airframe, split-bus power, telemetry</small></div></a>
+    <a class="card" href="#vertex"><img src="assets/img/rover-final.jpg" alt="" loading="lazy"><div><strong>Vertex Explorer</strong><small>Autonomous rover · path and person following</small></div></a>
+    <a class="card" href="#cpu"><img src="assets/img/cpu-gtkwave.jpg" alt="" loading="lazy"><div><strong>4-Bit Microprocessor</strong><small>ALU, microcoded control, GTKWave-verified</small></div></a>
+    <a class="card" href="#fsm"><img src="assets/img/fsm-state-diagram.jpg" alt="" loading="lazy"><div><strong>FSM Speed Controller</strong><small>8-state FSM with thermal protection</small></div></a>
+    <a class="card" href="#foc"><svg viewBox="0 0 160 100" role="img" aria-label="Three-phase sine waves"><rect width="160" height="100" fill="#171b21"/><path d="M0 50 Q20 10 40 50 T80 50 T120 50 T160 50" fill="none" stroke="#f2a93b" stroke-width="2.5"/><path d="M0 85 Q13 85 27 50 Q40 15 53 15 Q67 15 80 50 Q93 85 107 85 Q120 85 133 50 Q147 15 160 15" fill="none" stroke="#e6e8eb" stroke-width="2" opacity=".7"/><path d="M0 15 Q13 15 27 50 Q40 85 53 85 Q67 85 80 50 Q93 15 107 15 Q120 15 133 50 Q147 85 160 85" fill="none" stroke="#9aa3ad" stroke-width="2" opacity=".7"/></svg><div><strong>FOC Motor Driver</strong><small>In progress · 20 A brushless driver vs. trapezoidal ESCs</small></div></a>
+  </div>
+</section>
 
 <main class="wrap">
 
